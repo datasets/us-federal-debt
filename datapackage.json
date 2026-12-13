@@ -155,7 +155,8 @@
             "text": "label",
             "fontSize": 11,
             "textAnchor": "end",
-            "dx": -6
+            "dx": -6,
+            "dy": -14
           },
           {
             "type": "text",
@@ -171,7 +172,8 @@
             "text": "label",
             "fontSize": 11,
             "textAnchor": "end",
-            "dx": -6
+            "dx": -6,
+            "dy": -14
           },
           {
             "type": "text",
