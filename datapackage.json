@@ -1,0 +1,197 @@
+{
+  "name": "us-federal-debt",
+  "title": "US federal debt since 1790",
+  "description": "US federal debt passed $40 trillion on 18 August 2026, five months after it passed $39 trillion; it took until 2008 to reach the first $10 trillion and until 2017 to reach $20 trillion. Total public debt outstanding as reported for business days since April 1993 (daily from 2005) (split into debt held by the public and intragovernmental holdings), and once a year back to 1790, from the US Treasury's Debt to the Penny and Historical Debt Outstanding.",
+  "keywords": [
+    "national debt",
+    "federal debt",
+    "public debt",
+    "debt to the penny",
+    "US Treasury",
+    "debt limit",
+    "United States",
+    "daily",
+    "time series"
+  ],
+  "temporalCoverage": "1790/2026-12-10",
+  "spatialCoverage": "United States",
+  "citation": "US Department of the Treasury, Bureau of the Fiscal Service, Fiscal Data: Debt to the Penny and Historical Debt Outstanding, retrieved 2026-12-13. Packaged as \"US federal debt since 1790\", DataHub, https://datahub.io/core/us-federal-debt.",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: work of the US federal government (17 U.S.C. 105). Fiscal Data datasets are published as open government data.",
+      "path": "https://fiscaldata.treasury.gov/about-us/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Treasury Fiscal Data, Debt to the Penny (daily, from April 1993)",
+      "path": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"
+    },
+    {
+      "title": "US Treasury Fiscal Data, Historical Debt Outstanding (annual, from 1790)",
+      "path": "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/"
+    },
+    {
+      "title": "Fiscal Data API (how the data were retrieved)",
+      "path": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "path": "data/debt-daily.csv",
+      "name": "debt-daily",
+      "title": "Total public debt outstanding, Treasury-reported observations since April 1993",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Record date. Business days from 4 April 2005; sparser (monthly or annual) observations from 1 April 1993, with occasional gaps."
+          },
+          {
+            "name": "total_debt",
+            "type": "number",
+            "description": "Total public debt outstanding, US dollars (debt held by the public plus intragovernmental holdings)."
+          },
+          {
+            "name": "debt_held_by_public",
+            "type": "number",
+            "description": "Debt held by the public (individuals, companies, the Federal Reserve, state and local and foreign governments), US dollars. Reported from 30 September 1997, sparsely until April 2005; empty where not reported."
+          },
+          {
+            "name": "intragovernmental_holdings",
+            "type": "number",
+            "description": "Debt held by federal trust funds and other government accounts (such as Social Security), US dollars. Reported from 30 September 1997, sparsely until April 2005; empty where not reported."
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    },
+    {
+      "path": "data/debt-annual.csv",
+      "name": "debt-annual",
+      "title": "Total debt outstanding at the end of each fiscal year since 1790",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Measurement date as published: 1 January to 1843, 1 July 1843-1920, 30 June (or the last June business day) 1921-1976, 30 September (or the last September business day) from 1977. Two rows in 1843, when the fiscal year changed."
+          },
+          {
+            "name": "fiscal_year",
+            "type": "integer",
+            "description": "Fiscal year of the record."
+          },
+          {
+            "name": "total_debt",
+            "type": "number",
+            "description": "Total debt outstanding, US dollars, nominal (not adjusted for inflation)."
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "debt-trillions",
+      "title": "US federal debt passed $40 trillion in August 2026, five months after $39 trillion",
+      "description": "Total US public debt outstanding as reported by the Treasury since April 1993, in dollars (not adjusted for inflation). The long flat stretches in 2023 and 2025 were debt-limit standoffs. Source: US Treasury, Debt to the Penny.",
+      "resources": [
+        "debt-daily"
+      ],
+      "specType": "plot",
+      "spec": {
+        "dateFields": [
+          "date"
+        ],
+        "height": 380,
+        "marginLeft": 56,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            45000000000000
+          ],
+          "tickFormat": "$~s",
+          "label": "Total debt (US dollars)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "total_debt",
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2008-09-30",
+                "v": 10024724896912,
+                "label": "$10 trillion, Sept 2008"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dx": -6
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2017-09-08",
+                "v": 20160000000000,
+                "label": "$20 trillion, Sept 2017"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dx": -6
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "date": "2026-08-18",
+                "v": 40000000000000,
+                "label": "$40 trillion, Aug 2026"
+              }
+            ],
+            "x": "date",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dx": -6,
+            "dy": -6
+          }
+        ]
+      }
+    }
+  ]
+}
