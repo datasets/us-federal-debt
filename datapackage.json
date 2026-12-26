@@ -144,7 +144,10 @@
           "grid": true,
           "tickFormat": "$~s",
           "label": "Total debt (US dollars)",
-          "zero": true
+          "domain": [
+            0,
+            50000000000000
+          ]
         },
         "marks": [
           {
