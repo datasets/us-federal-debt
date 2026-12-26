@@ -1,7 +1,7 @@
 {
   "name": "us-federal-debt",
   "title": "US federal debt since 1790",
-  "description": "US federal debt passed $40 trillion on 18 August 2026, five months after it passed $39 trillion; it took until 2008 to reach the first $10 trillion and until 2017 to reach $20 trillion. Total public debt outstanding as reported for business days since April 1993 (daily from 2005) (split into debt held by the public and intragovernmental holdings), and once a year back to 1790, from the US Treasury's Debt to the Penny and Historical Debt Outstanding.",
+  "description": "US federal debt passed $40 trillion on 18 August 2026, five months after it passed $39 trillion; it took until 2008 to reach the first $10 trillion and until 2017 to reach $20 trillion. Total public debt outstanding for every business day since April 1993 (split into debt held by the public and intragovernmental holdings, daily from 2005), and once a year back to 1790, from the US Treasury's Debt to the Penny and Historical Debt Outstanding.",
   "keywords": [
     "national debt",
     "federal debt",
@@ -69,7 +69,7 @@
           {
             "name": "date",
             "type": "date",
-            "description": "Record date. Business days from 4 April 2005; sparser (monthly or annual) observations from 1 April 1993, with occasional gaps."
+            "description": "Record date. Every business day from 1 April 1993."
           },
           {
             "name": "total_debt",
@@ -79,12 +79,12 @@
           {
             "name": "debt_held_by_public",
             "type": "number",
-            "description": "Debt held by the public (individuals, companies, the Federal Reserve, state and local and foreign governments), US dollars. Reported from 30 September 1997, sparsely until April 2005; empty where not reported."
+            "description": "Debt held by the public (individuals, companies, the Federal Reserve, state and local and foreign governments), US dollars. Reported once a year from 30 September 1997, monthly from 2001 and daily from April 2005; empty where not reported."
           },
           {
             "name": "intragovernmental_holdings",
             "type": "number",
-            "description": "Debt held by federal trust funds and other government accounts (such as Social Security), US dollars. Reported from 30 September 1997, sparsely until April 2005; empty where not reported."
+            "description": "Debt held by federal trust funds and other government accounts (such as Social Security), US dollars. Reported once a year from 30 September 1997, monthly from 2001 and daily from April 2005; empty where not reported."
           }
         ],
         "primaryKey": [
