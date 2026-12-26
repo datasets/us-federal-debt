@@ -17,6 +17,9 @@ with open(root / "data" / "debt-daily.csv", "w", newline="") as f:
     for r in sorted(daily, key=lambda r: r["record_date"]):
         w.writerow([r["record_date"], amt(r["tot_pub_debt_out_amt"]), amt(r["debt_held_public_amt"]), amt(r["intragov_hold_amt"])])
 
+assert len(daily) > 8400 and len({r["record_date"] for r in daily}) == len(daily), len(daily)
+assert all(float(r["tot_pub_debt_out_amt"]) > 4e12 for r in daily)
+
 annual = json.loads((root / "archive" / "debt_outstanding.json").read_text())["rows"]
 with open(root / "data" / "debt-annual.csv", "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")

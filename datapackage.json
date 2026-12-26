@@ -13,10 +13,9 @@
     "daily",
     "time series"
   ],
-  "temporalCoverage": "1790/2026-12-10",
   "spatialCoverage": "United States",
-  "citation": "US Department of the Treasury, Bureau of the Fiscal Service, Fiscal Data: Debt to the Penny and Historical Debt Outstanding, retrieved 2026-12-13. Packaged as \"US federal debt since 1790\", DataHub, https://datahub.io/core/us-federal-debt.",
-  "status": "structured",
+  "citation": "US Department of the Treasury, Bureau of the Fiscal Service, Fiscal Data: Debt to the Penny and Historical Debt Outstanding. Packaged as \"US federal debt since 1790\", DataHub, https://datahub.io/core/us-federal-debt.",
+  "status": "monitored",
   "licenses": [
     {
       "name": "US-PD",
@@ -39,8 +38,24 @@
     }
   ],
   "upkeep": {
-    "mode": "frozen",
-    "snapshot": "2026-12-13"
+    "mode": "living",
+    "refresh": "daily",
+    "maxLagDays": 14,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "debt-daily": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        },
+        "debt-annual": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        }
+      }
+    }
   },
   "resources": [
     {
@@ -129,7 +144,7 @@
           "grid": true,
           "domain": [
             0,
-            45000000000000
+            50000000000000
           ],
           "tickFormat": "$~s",
           "label": "Total debt (US dollars)"
