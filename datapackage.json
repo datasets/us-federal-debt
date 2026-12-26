@@ -142,12 +142,9 @@
         },
         "y": {
           "grid": true,
-          "domain": [
-            0,
-            50000000000000
-          ],
           "tickFormat": "$~s",
-          "label": "Total debt (US dollars)"
+          "label": "Total debt (US dollars)",
+          "zero": true
         },
         "marks": [
           {
